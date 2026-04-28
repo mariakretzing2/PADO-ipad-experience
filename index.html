@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>PADO</title>
+  <link rel="stylesheet" href="src/css/reset.css" />
+  <link rel="stylesheet" href="src/css/main.css" />
+</head>
+<body>
+
+  <!-- Splash / Attract Screen -->
+  <section id="screen-splash" class="screen active" data-screen="splash">
+    <div class="splash-content">
+      <div class="logo">PADO</div>
+      <p class="tagline">Tap to explore</p>
+    </div>
+  </section>
+
+  <!-- Home / Menu Screen -->
+  <section id="screen-home" class="screen" data-screen="home">
+    <header class="top-bar">
+      <div class="logo-sm">PADO</div>
+    </header>
+    <main class="menu-grid">
+      <!-- Add experience tiles here -->
+      <button class="tile" data-target="demo">
+        <span class="tile-icon">📊</span>
+        <span class="tile-label">See the Demo</span>
+      </button>
+      <button class="tile" data-target="about">
+        <span class="tile-icon">💡</span>
+        <span class="tile-label">How It Works</span>
+      </button>
+      <button class="tile" data-target="contact">
+        <span class="tile-icon">✉️</span>
+        <span class="tile-label">Get in Touch</span>
+      </button>
+    </main>
+  </section>
+
+  <!-- Demo Screen -->
+  <section id="screen-demo" class="screen" data-screen="demo">
+    <header class="top-bar">
+      <button class="back-btn" data-target="home">← Back</button>
+      <h1 class="screen-title">Demo</h1>
+    </header>
+    <div class="screen-body">
+      <!-- Demo content goes here -->
+      <p class="placeholder">Demo content</p>
+    </div>
+  </section>
+
+  <!-- About Screen -->
+  <section id="screen-about" class="screen" data-screen="about">
+    <header class="top-bar">
+      <button class="back-btn" data-target="home">← Back</button>
+      <h1 class="screen-title">How It Works</h1>
+    </header>
+    <div class="screen-body">
+      <p class="placeholder">About content</p>
+    </div>
+  </section>
+
+  <!-- Contact Screen -->
+  <section id="screen-contact" class="screen" data-screen="contact">
+    <header class="top-bar">
+      <button class="back-btn" data-target="home">← Back</button>
+      <h1 class="screen-title">Get in Touch</h1>
+    </header>
+    <div class="screen-body">
+      <p class="placeholder">Contact content</p>
+    </div>
+  </section>
+
+  <script src="src/js/router.js"></script>
+  <script src="src/js/main.js"></script>
+</body>
+</html>
