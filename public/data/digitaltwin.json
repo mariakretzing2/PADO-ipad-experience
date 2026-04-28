@@ -1,0 +1,492 @@
+{
+  "dataCenters": {
+    "Alpha DC 1 - Charleston, WV": {
+      "devices": [
+        {
+          "status": "No delays",
+          "uuid": "1a2b3c4d5e6f",
+          "provider": "Archimedes",
+          "protocol": "Modbus TCP",
+          "deviceId": "device-17d911692236z",
+          "manufacturer": "Honeywell",
+          "gapThreshold": "3 min",
+          "gapInterpretation": "10 min",
+          "valueRunning": "68.9",
+          "measurementType": "Temperature °C",
+          "coefficientVariation": "10.41%",
+          "intervalServiceLevel": "8%",
+          "timeSinceLast": "01/22/2026, 16:25"
+        },
+        {
+          "status": "No delays",
+          "uuid": "2b3c4d5e6f7g",
+          "provider": "BuildingOS",
+          "protocol": "SNMP v3",
+          "deviceId": "device-17d911692237a",
+          "manufacturer": "Siemens",
+          "gapThreshold": "2 min",
+          "gapInterpretation": "8 min",
+          "valueRunning": "74.0",
+          "measurementType": "Temperature °C",
+          "coefficientVariation": "18.59%",
+          "intervalServiceLevel": "8%",
+          "timeSinceLast": "01/22/2026, 16:23"
+        },
+        {
+          "status": "No delays",
+          "uuid": "3c4d5e6f7g8h",
+          "provider": "EcoStruxure",
+          "protocol": "BACnet IP",
+          "deviceId": "device-17d911692238b",
+          "manufacturer": "Schneider Electric",
+          "gapThreshold": "5 min",
+          "gapInterpretation": "15 min",
+          "valueRunning": "28.2",
+          "measurementType": "Power kW",
+          "coefficientVariation": "18.31%",
+          "intervalServiceLevel": "15%",
+          "timeSinceLast": "01/22/2026, 16:24"
+        },
+        {
+          "status": "No delays",
+          "uuid": "4d5e6f7g8h9i",
+          "provider": "Archimedes",
+          "protocol": "OPC UA",
+          "deviceId": "device-17d911692239c",
+          "manufacturer": "ABB",
+          "gapThreshold": "3 min",
+          "gapInterpretation": "12 min",
+          "valueRunning": "27.0",
+          "measurementType": "Power kW",
+          "coefficientVariation": "21.10%",
+          "intervalServiceLevel": "4%",
+          "timeSinceLast": "01/22/2026, 16:23"
+        },
+        {
+          "status": "No delays",
+          "uuid": "5e6f7g8h9i0j",
+          "provider": "SmartMonitor",
+          "protocol": "REST API",
+          "deviceId": "device-17d911692240d",
+          "manufacturer": "Emerson",
+          "gapThreshold": "10 min",
+          "gapInterpretation": "30 min",
+          "valueRunning": "48.7",
+          "measurementType": "Humidity %",
+          "coefficientVariation": "15.11%",
+          "intervalServiceLevel": "57%",
+          "timeSinceLast": "01/22/2026, 16:25"
+        },
+        {
+          "status": "No data",
+          "uuid": "6f7g8h9i0j1k",
+          "provider": "Metasys",
+          "protocol": "SNMP v3",
+          "deviceId": "device-17d911692241e",
+          "manufacturer": "Johnson Controls",
+          "gapThreshold": "8 min",
+          "gapInterpretation": "25 min",
+          "valueRunning": "49.8",
+          "measurementType": "Pressure PSI",
+          "coefficientVariation": "12.79%",
+          "intervalServiceLevel": "17%",
+          "timeSinceLast": "01/22/2026, 16:21"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": 1,
+          "name": "Maximum Temperature Threshold",
+          "metric": "Temperature",
+          "condition": "Cannot exceed",
+          "value": "80°F",
+          "zones": "All Zones",
+          "priority": "Critical",
+          "actions": "Alert + Auto-adjust HVAC"
+        },
+        {
+          "id": 2,
+          "name": "CPU Load Warning",
+          "metric": "CPU Load",
+          "condition": "Maximum threshold",
+          "value": "80%",
+          "zones": "Compute Racks",
+          "priority": "High",
+          "actions": "Alert + Workload balancing"
+        },
+        {
+          "id": 3,
+          "name": "Power Cap Limit",
+          "metric": "Power",
+          "condition": "Cannot exceed",
+          "value": "150 kW",
+          "zones": "All Racks",
+          "priority": "Critical",
+          "actions": "Alert + Power throttling"
+        },
+        {
+          "id": 4,
+          "name": "Humidity Range",
+          "metric": "Humidity",
+          "condition": "Must stay between",
+          "value": "40-60%",
+          "zones": "All Zones",
+          "priority": "Medium",
+          "actions": "Alert only"
+        },
+        {
+          "id": 5,
+          "name": "Pressure Safety",
+          "metric": "Pressure",
+          "condition": "Minimum threshold",
+          "value": "25 PSI",
+          "zones": "Cooling System",
+          "priority": "High",
+          "actions": "Alert + System check"
+        }
+      ]
+    },
+    "Alpha DC 2 - Ashburn, WV": {
+      "devices": [
+        {
+          "status": "No delays",
+          "uuid": "a1b2c3d4e5f6",
+          "provider": "Metasys",
+          "protocol": "BACnet IP",
+          "deviceId": "device-28e022703347a",
+          "manufacturer": "Johnson Controls",
+          "gapThreshold": "2 min",
+          "gapInterpretation": "8 min",
+          "valueRunning": "71.3",
+          "measurementType": "Temperature °C",
+          "coefficientVariation": "8.72%",
+          "intervalServiceLevel": "5%",
+          "timeSinceLast": "01/22/2026, 16:28"
+        },
+        {
+          "status": "No delays",
+          "uuid": "b2c3d4e5f6g7",
+          "provider": "EcoStruxure",
+          "protocol": "Modbus TCP",
+          "deviceId": "device-28e022703348b",
+          "manufacturer": "Schneider Electric",
+          "gapThreshold": "4 min",
+          "gapInterpretation": "12 min",
+          "valueRunning": "32.6",
+          "measurementType": "Power kW",
+          "coefficientVariation": "14.23%",
+          "intervalServiceLevel": "11%",
+          "timeSinceLast": "01/22/2026, 16:27"
+        },
+        {
+          "status": "No delays",
+          "uuid": "c3d4e5f6g7h8",
+          "provider": "BuildingOS",
+          "protocol": "REST API",
+          "deviceId": "device-28e022703349c",
+          "manufacturer": "Siemens",
+          "gapThreshold": "5 min",
+          "gapInterpretation": "20 min",
+          "valueRunning": "52.1",
+          "measurementType": "Humidity %",
+          "coefficientVariation": "9.88%",
+          "intervalServiceLevel": "22%",
+          "timeSinceLast": "01/22/2026, 16:26"
+        },
+        {
+          "status": "Delayed",
+          "uuid": "d4e5f6g7h8i9",
+          "provider": "Archimedes",
+          "protocol": "OPC UA",
+          "deviceId": "device-28e022703350d",
+          "manufacturer": "Honeywell",
+          "gapThreshold": "3 min",
+          "gapInterpretation": "10 min",
+          "valueRunning": "69.5",
+          "measurementType": "Temperature °C",
+          "coefficientVariation": "22.45%",
+          "intervalServiceLevel": "38%",
+          "timeSinceLast": "01/22/2026, 15:52"
+        },
+        {
+          "status": "No delays",
+          "uuid": "e5f6g7h8i9j0",
+          "provider": "SmartMonitor",
+          "protocol": "SNMP v3",
+          "deviceId": "device-28e022703351e",
+          "manufacturer": "Emerson",
+          "gapThreshold": "6 min",
+          "gapInterpretation": "18 min",
+          "valueRunning": "44.2",
+          "measurementType": "Pressure PSI",
+          "coefficientVariation": "11.56%",
+          "intervalServiceLevel": "9%",
+          "timeSinceLast": "01/22/2026, 16:25"
+        },
+        {
+          "status": "No delays",
+          "uuid": "f6g7h8i9j0k1",
+          "provider": "Metasys",
+          "protocol": "BACnet IP",
+          "deviceId": "device-28e022703352f",
+          "manufacturer": "Johnson Controls",
+          "gapThreshold": "2 min",
+          "gapInterpretation": "8 min",
+          "valueRunning": "24.8",
+          "measurementType": "Power kW",
+          "coefficientVariation": "16.34%",
+          "intervalServiceLevel": "7%",
+          "timeSinceLast": "01/22/2026, 16:27"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": 1,
+          "name": "Temperature Ceiling",
+          "metric": "Temperature",
+          "condition": "Cannot exceed",
+          "value": "78°F",
+          "zones": "All Zones",
+          "priority": "Critical",
+          "actions": "Alert + Auto-adjust HVAC"
+        },
+        {
+          "id": 2,
+          "name": "Power Budget Enforcement",
+          "metric": "Power",
+          "condition": "Cannot exceed",
+          "value": "85 kW",
+          "zones": "All Racks",
+          "priority": "Critical",
+          "actions": "Alert + Power throttling"
+        },
+        {
+          "id": 3,
+          "name": "GPU Thermal Protection",
+          "metric": "Temperature",
+          "condition": "Cannot exceed",
+          "value": "185°F",
+          "zones": "GPU Racks",
+          "priority": "High",
+          "actions": "Alert + Workload migration"
+        },
+        {
+          "id": 4,
+          "name": "Humidity Floor",
+          "metric": "Humidity",
+          "condition": "Cannot go below",
+          "value": "35%",
+          "zones": "All Zones",
+          "priority": "Medium",
+          "actions": "Alert + Humidifier activation"
+        },
+        {
+          "id": 5,
+          "name": "Coolant Pressure Monitor",
+          "metric": "Pressure",
+          "condition": "Must stay between",
+          "value": "20-45 PSI",
+          "zones": "Cooling Loop",
+          "priority": "High",
+          "actions": "Alert + Pump adjustment"
+        }
+      ]
+    },
+    "Alpha DC 3 - Huntington, WV": {
+      "devices": [
+        {
+          "status": "No delays",
+          "uuid": "x1y2z3a4b5c6",
+          "provider": "EcoStruxure",
+          "protocol": "BACnet IP",
+          "deviceId": "device-39f133814458a",
+          "manufacturer": "Schneider Electric",
+          "gapThreshold": "1 min",
+          "gapInterpretation": "5 min",
+          "valueRunning": "73.8",
+          "measurementType": "Temperature °C",
+          "coefficientVariation": "6.21%",
+          "intervalServiceLevel": "3%",
+          "timeSinceLast": "01/22/2026, 16:29"
+        },
+        {
+          "status": "No delays",
+          "uuid": "y2z3a4b5c6d7",
+          "provider": "Archimedes",
+          "protocol": "OPC UA",
+          "deviceId": "device-39f133814459b",
+          "manufacturer": "ABB",
+          "gapThreshold": "2 min",
+          "gapInterpretation": "8 min",
+          "valueRunning": "142.5",
+          "measurementType": "Power kW",
+          "coefficientVariation": "12.87%",
+          "intervalServiceLevel": "6%",
+          "timeSinceLast": "01/22/2026, 16:29"
+        },
+        {
+          "status": "No delays",
+          "uuid": "z3a4b5c6d7e8",
+          "provider": "BuildingOS",
+          "protocol": "Modbus TCP",
+          "deviceId": "device-39f133814460c",
+          "manufacturer": "Honeywell",
+          "gapThreshold": "3 min",
+          "gapInterpretation": "10 min",
+          "valueRunning": "70.1",
+          "measurementType": "Temperature °C",
+          "coefficientVariation": "15.44%",
+          "intervalServiceLevel": "12%",
+          "timeSinceLast": "01/22/2026, 16:28"
+        },
+        {
+          "status": "No delays",
+          "uuid": "a4b5c6d7e8f9",
+          "provider": "SmartMonitor",
+          "protocol": "MQTT",
+          "deviceId": "device-39f133814461d",
+          "manufacturer": "Emerson",
+          "gapThreshold": "1 min",
+          "gapInterpretation": "5 min",
+          "valueRunning": "55.3",
+          "measurementType": "Humidity %",
+          "coefficientVariation": "7.92%",
+          "intervalServiceLevel": "4%",
+          "timeSinceLast": "01/22/2026, 16:29"
+        },
+        {
+          "status": "No delays",
+          "uuid": "b5c6d7e8f9g0",
+          "provider": "Metasys",
+          "protocol": "SNMP v3",
+          "deviceId": "device-39f133814462e",
+          "manufacturer": "Johnson Controls",
+          "gapThreshold": "2 min",
+          "gapInterpretation": "8 min",
+          "valueRunning": "38.4",
+          "measurementType": "Pressure PSI",
+          "coefficientVariation": "9.15%",
+          "intervalServiceLevel": "7%",
+          "timeSinceLast": "01/22/2026, 16:28"
+        },
+        {
+          "status": "No data",
+          "uuid": "c6d7e8f9g0h1",
+          "provider": "EcoStruxure",
+          "protocol": "BACnet IP",
+          "deviceId": "device-39f133814463f",
+          "manufacturer": "Schneider Electric",
+          "gapThreshold": "5 min",
+          "gapInterpretation": "15 min",
+          "valueRunning": "186.3",
+          "measurementType": "Power kW",
+          "coefficientVariation": "19.68%",
+          "intervalServiceLevel": "42%",
+          "timeSinceLast": "01/22/2026, 15:14"
+        },
+        {
+          "status": "No delays",
+          "uuid": "d7e8f9g0h1i2",
+          "provider": "Archimedes",
+          "protocol": "REST API",
+          "deviceId": "device-39f133814464g",
+          "manufacturer": "ABB",
+          "gapThreshold": "2 min",
+          "gapInterpretation": "10 min",
+          "valueRunning": "74.6",
+          "measurementType": "Temperature °C",
+          "coefficientVariation": "11.33%",
+          "intervalServiceLevel": "5%",
+          "timeSinceLast": "01/22/2026, 16:27"
+        },
+        {
+          "status": "No delays",
+          "uuid": "e8f9g0h1i2j3",
+          "provider": "BuildingOS",
+          "protocol": "OPC UA",
+          "deviceId": "device-39f133814465h",
+          "manufacturer": "Siemens",
+          "gapThreshold": "3 min",
+          "gapInterpretation": "12 min",
+          "valueRunning": "51.7",
+          "measurementType": "Humidity %",
+          "coefficientVariation": "13.27%",
+          "intervalServiceLevel": "19%",
+          "timeSinceLast": "01/22/2026, 16:26"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": 1,
+          "name": "Hot Aisle Containment Limit",
+          "metric": "Temperature",
+          "condition": "Cannot exceed",
+          "value": "95°F",
+          "zones": "Hot Aisles",
+          "priority": "Critical",
+          "actions": "Alert + CRAC boost + Fan ramp"
+        },
+        {
+          "id": 2,
+          "name": "Cold Aisle Target Range",
+          "metric": "Temperature",
+          "condition": "Must stay between",
+          "value": "64-75°F",
+          "zones": "Cold Aisles",
+          "priority": "High",
+          "actions": "Alert + Auto-adjust HVAC"
+        },
+        {
+          "id": 3,
+          "name": "Facility Power Cap",
+          "metric": "Power",
+          "condition": "Cannot exceed",
+          "value": "1.6 MW",
+          "zones": "Entire Facility",
+          "priority": "Critical",
+          "actions": "Alert + Load shedding + Job pause"
+        },
+        {
+          "id": 4,
+          "name": "GPU Cluster Thermal Guard",
+          "metric": "Temperature",
+          "condition": "Cannot exceed",
+          "value": "190°F",
+          "zones": "GPU Cluster A & B",
+          "priority": "Critical",
+          "actions": "Alert + Workload migration + Cooling boost"
+        },
+        {
+          "id": 5,
+          "name": "Humidity Band Control",
+          "metric": "Humidity",
+          "condition": "Must stay between",
+          "value": "40-55%",
+          "zones": "All Zones",
+          "priority": "Medium",
+          "actions": "Alert + Humidifier/Dehumidifier"
+        },
+        {
+          "id": 6,
+          "name": "Chiller Pressure Safety",
+          "metric": "Pressure",
+          "condition": "Must stay between",
+          "value": "22-50 PSI",
+          "zones": "Primary Cooling Loop",
+          "priority": "High",
+          "actions": "Alert + Pump speed adjustment"
+        },
+        {
+          "id": 7,
+          "name": "UPS Load Balance",
+          "metric": "Power",
+          "condition": "Maximum threshold",
+          "value": "85%",
+          "zones": "UPS Systems",
+          "priority": "High",
+          "actions": "Alert + Load redistribution"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,647 @@
+{
+  "Alpha DC 1 - Charleston, WV": {
+    "recommendations": [
+      {
+        "id": "REC1024B",
+        "title": "Defer Low-Priority Jobs",
+        "description": "There are 2,300 jobs scheduled to start within the next hour that could be deferred to off-peak hours",
+        "impact": "2,300 jobs deferred",
+        "savingsMin": "$4,500",
+        "savingsMax": "$6,700",
+        "status": "LOW",
+        "reasoning": [
+          "Analysis shows 2,300 jobs queued with priority level 3 or lower",
+          "Grid pricing will be 35% lower between 10PM-6AM tonight",
+          "Job SLAs allow for 4-6 hour deferral without impact",
+          "Historical data shows similar deferrals resulted in zero tenant complaints"
+        ],
+        "risks": [
+          "Jobs will complete 4-6 hours later than originally scheduled",
+          "Requires notification to 47 tenant companies",
+          "Should monitor for any high-priority job dependencies"
+        ],
+        "executeModal": {
+          "periodAverage": "68.5°F",
+          "periodDelta": "2.1°F below target"
+        }
+      },
+      {
+        "id": "REC1025A",
+        "title": "Shift Flexible Workloads",
+        "description": "There are 23% of current jobs that are time-flexible and could save significant costs by shifting to lower-rate periods",
+        "impact": "23% workload optimization",
+        "savingsMin": "$18,900",
+        "savingsMax": "$28,200",
+        "status": "MEDIUM",
+        "reasoning": [
+          "Identified 18,450 shiftable jobs across 89 tenant companies",
+          "Power grid rates drop 42% during off-peak windows",
+          "Slurm workload manager confirms jobs have flexible scheduling tags",
+          "GPU utilization forecast shows 40% excess capacity tonight"
+        ],
+        "risks": [
+          "Requires coordination with tenant workload managers",
+          "Network bandwidth should be monitored during shift window",
+          "Some jobs may need extended runtime windows (SLA compliant)"
+        ],
+        "executeModal": {
+          "periodAverage": "69.1°F",
+          "periodDelta": "1.5°F below target"
+        }
+      },
+      {
+        "id": "REC1026C",
+        "title": "Optimize HVAC Settings",
+        "description": "Reduce cooling to 23°C in low-load zones to save energy while maintaining optimal performance",
+        "impact": "12% cooling cost reduction",
+        "savingsMin": "$1,900",
+        "savingsMax": "$2,900",
+        "status": "LOW",
+        "reasoning": [
+          "Historical analysis shows Zone A and B consistently operate 3-5°C below target",
+          "Current workload patterns indicate 18% lower heat generation than capacity",
+          "Weather forecast shows moderate temperatures for next 48 hours",
+          "Similar optimization in Seattle DC resulted in 15% cost reduction with zero incidents"
+        ],
+        "risks": [
+          "Potential 0.2°C temperature rise in adjacent zones (within acceptable range)",
+          "Requires monitoring for first 24 hours to ensure stability"
+        ],
+        "executeModal": {
+          "periodAverage": "71.3°F",
+          "periodDelta": "0.8°F below target"
+        }
+      },
+      {
+        "id": "REC1027D",
+        "title": "Redistribute Workload",
+        "description": "Move computational tasks from Rack C1-C4 to D1-D4 to balance thermal load",
+        "impact": "8% power distribution improvement",
+        "savingsMin": "$1,400",
+        "savingsMax": "$2,200",
+        "status": "MEDIUM",
+        "reasoning": [
+          "Rack C1-C4 running at 92% capacity creating hotspots",
+          "Rack D1-D4 at 61% capacity with excellent cooling",
+          "Network latency impact estimated at <2ms for affected workloads",
+          "Slurm workload manager shows 40% of jobs are location-flexible"
+        ],
+        "risks": [
+          "Brief service interruption (2-3 minutes) during migration",
+          "May require workload orchestration adjustments",
+          "Network throughput should be monitored post-migration"
+        ],
+        "executeModal": {
+          "periodAverage": "70.2°F",
+          "periodDelta": "1.9°F below target"
+        }
+      },
+      {
+        "id": "REC1028E",
+        "title": "PDU Load Imbalance",
+        "description": "Redistribute power from PDU-03 (89%) to PDU-07 (54%) to improve efficiency",
+        "impact": "8% efficiency gain",
+        "savingsMin": "$1,500",
+        "savingsMax": "$2,200",
+        "status": "MEDIUM",
+        "reasoning": [
+          "PDU-03 operating at 89% capacity creating inefficiency",
+          "PDU-07 has 46% available capacity with redundancy",
+          "Load balancing will reduce strain on overworked circuits",
+          "No service interruption required for gradual migration"
+        ],
+        "risks": [
+          "Requires coordination during low-usage windows",
+          "Circuit paths should be verified before migration"
+        ],
+        "executeModal": {
+          "periodAverage": "68.9°F",
+          "periodDelta": "2.3°F below target"
+        }
+      },
+      {
+        "id": "REC1029F",
+        "title": "Lighting Automation Opportunity",
+        "description": "Zone C lighting runs 24/7 despite minimal overnight activity - implement motion sensors",
+        "impact": "18% lighting reduction",
+        "savingsMin": "$750",
+        "savingsMax": "$1,130",
+        "status": "LOW",
+        "reasoning": [
+          "Zone C shows <5% human activity between 11PM-5AM",
+          "Motion sensor installation costs estimated at $2,400 (2.5 month ROI)",
+          "Similar implementation in other zones reduced consumption by 22%",
+          "Backup emergency lighting remains unaffected"
+        ],
+        "risks": [
+          "Requires one-time installation downtime (2 hours)",
+          "Sensor calibration period of 1-2 weeks"
+        ],
+        "executeModal": {
+          "periodAverage": "67.8°F",
+          "periodDelta": "2.7°F below target"
+        }
+      }
+    ],
+    "digitalTwin": {
+      "compute": {
+        "title": "Compute Resources Twin",
+        "subtitle": "Queuing theory model for GPU/CPU workload prediction",
+        "metrics": {
+          "maxDemand": { "value": "1,847 kW", "delta": "↓ 12% from baseline" },
+          "heatGeneration": { "value": "168.2 kBTU/h", "delta": "Within limits" },
+          "queueDepth": { "value": "2,847 jobs", "delta": "23% deferrable" }
+        },
+        "gpuServers": {
+          "totalJobs": "4,873",
+          "completedJobs": "3,628",
+          "avgUtilization": "76.4%",
+          "steadyStateUtilization": "71.2%",
+          "averagePower": "842 W",
+          "peakPower": "1,284 W"
+        },
+        "cpuServers": {
+          "totalJobs": "12,456",
+          "completedJobs": "8,828",
+          "avgUtilization": "63.8%",
+          "steadyStateUtilization": "59.5%",
+          "averagePower": "245 W",
+          "peakPower": "387 W"
+        }
+      },
+      "hvac": {
+        "title": "HVAC System Twin",
+        "subtitle": "3D physics-based airflow and cooling simulation",
+        "metrics": {
+          "avgTemp": "68.5°F",
+          "coolingCap": "72%",
+          "airflow": "18.4k CFM",
+          "throttleRisk": "Low"
+        },
+        "zoneTemperatures": [
+          { "zone": "A1", "baseline": 69.8, "modified": 72.2 },
+          { "zone": "A2", "baseline": 71.2, "modified": 73.5 },
+          { "zone": "B1", "baseline": 72.5, "modified": 74.8 },
+          { "zone": "B2", "baseline": 70.6, "modified": 73.9 },
+          { "zone": "C1", "baseline": 74.1, "modified": 74.7 },
+          { "zone": "C2", "baseline": 73.3, "modified": 74.5 },
+          { "zone": "D1", "baseline": 69.2, "modified": 72.8 },
+          { "zone": "D2", "baseline": 70.8, "modified": 71.1 }
+        ],
+        "thermalAnalysis": {
+          "hotspotLocation": "Zone C1 (Rack 14)",
+          "peakTemperature": "71.2°F",
+          "safetyMargin": "3.8°F below throttle"
+        }
+      },
+      "energyStorage": {
+        "title": "Energy Storage Twin",
+        "subtitle": "Battery state monitoring and peak shaving optimization",
+        "metrics": {
+          "stateOfCharge": "87.3%",
+          "degradation": "4.2%",
+          "peakSavings": "$3.2k",
+          "cyclesToday": "2.4"
+        },
+        "peakShaving": {
+          "nextPeakWindow": "18:00 - 22:00",
+          "dischargeTarget": "320 kW",
+          "estSavings": "$458"
+        },
+        "batteryHealth": {
+          "cycleCount": "1,847 / 5,000",
+          "capacityRetention": "95.8%",
+          "estEOL": "Q3 2028"
+        }
+      },
+      "insights": [
+        "Compute twin predicts 12% power reduction from workload deferral",
+        "HVAC twin confirms adequate cooling capacity with 3.8°F safety margin",
+        "Energy storage twin recommends peak shaving during 18:00-22:00 window"
+      ]
+    }
+  },
+  "Alpha DC 2 - Ashburn, WV": {
+    "recommendations": [
+      {
+        "id": "REC2041A",
+        "title": "Consolidate Underutilized Servers",
+        "description": "34 servers running below 15% utilization can be consolidated to 12 high-density nodes",
+        "impact": "34 servers consolidated",
+        "savingsMin": "$8,200",
+        "savingsMax": "$11,500",
+        "status": "MEDIUM",
+        "reasoning": [
+          "Monitoring shows 34 servers averaging 12% CPU utilization over 30 days",
+          "Workloads can be migrated to 12 high-density nodes with no SLA impact",
+          "Power savings of 22 kW from decommissioning idle hardware",
+          "Cooling load reduction estimated at 8% in affected zones"
+        ],
+        "risks": [
+          "Migration requires 4-hour maintenance window per batch",
+          "Some legacy applications may need compatibility testing",
+          "Network topology changes needed for 6 affected VLANs"
+        ],
+        "executeModal": {
+          "periodAverage": "70.1°F",
+          "periodDelta": "1.4°F below target"
+        }
+      },
+      {
+        "id": "REC2042B",
+        "title": "Adjust Chiller Setpoints",
+        "description": "Raise chiller supply temperature from 42°F to 46°F based on current load profiles",
+        "impact": "15% chiller energy reduction",
+        "savingsMin": "$3,400",
+        "savingsMax": "$5,100",
+        "status": "LOW",
+        "reasoning": [
+          "Current inlet temperatures averaging 4°F below ASHRAE recommended minimum",
+          "Computational load 22% below design capacity this quarter",
+          "Weather forecast shows mild conditions for next 2 weeks",
+          "Redundant chiller capacity provides safety buffer"
+        ],
+        "risks": [
+          "Must revert if ambient temperatures exceed 95°F",
+          "Requires 48-hour monitoring period after adjustment"
+        ],
+        "executeModal": {
+          "periodAverage": "67.2°F",
+          "periodDelta": "3.1°F below target"
+        }
+      },
+      {
+        "id": "REC2043C",
+        "title": "GPU Cluster Power Capping",
+        "description": "Apply 85% power cap to GPU cluster during off-peak hours with minimal performance impact",
+        "impact": "11% GPU power reduction",
+        "savingsMin": "$5,600",
+        "savingsMax": "$7,800",
+        "status": "LOW",
+        "reasoning": [
+          "GPU workloads between 11PM-7AM are batch inference with flexible deadlines",
+          "85% power cap reduces throughput by only 3-5% for these workload types",
+          "Annual savings projected at $67k-$94k",
+          "Similar policy at DC1 showed zero tenant escalations"
+        ],
+        "risks": [
+          "Training workloads must be excluded from power cap policy",
+          "Requires coordination with ML ops teams for scheduling"
+        ],
+        "executeModal": {
+          "periodAverage": "69.8°F",
+          "periodDelta": "1.7°F below target"
+        }
+      },
+      {
+        "id": "REC2044D",
+        "title": "Free Cooling Activation",
+        "description": "Outside air temperature permits economizer mode for 68% of cooling load",
+        "impact": "68% mechanical cooling offset",
+        "savingsMin": "$4,100",
+        "savingsMax": "$6,200",
+        "status": "MEDIUM",
+        "reasoning": [
+          "Current outside air temp of 52°F is well below 60°F economizer threshold",
+          "Humidity levels at 45% RH are within acceptable range",
+          "Air quality index is Good - no particulate concerns",
+          "Economizer dampers last inspected 2 weeks ago - all operational"
+        ],
+        "risks": [
+          "Weather changes could force rapid switchback to mechanical cooling",
+          "Particulate filters must be monitored more frequently",
+          "Humidity spikes above 60% RH require immediate reversion"
+        ],
+        "executeModal": {
+          "periodAverage": "66.5°F",
+          "periodDelta": "3.8°F below target"
+        }
+      },
+      {
+        "id": "REC2045E",
+        "title": "UPS Efficiency Mode",
+        "description": "Switch UPS systems to eco-mode during stable grid conditions for 2-4% efficiency gain",
+        "impact": "3% UPS efficiency improvement",
+        "savingsMin": "$2,800",
+        "savingsMax": "$3,900",
+        "status": "LOW",
+        "reasoning": [
+          "Grid stability index has been 99.97% for past 90 days",
+          "No scheduled utility maintenance in next 30 days",
+          "Eco-mode switchover time of 4ms is within server PSU hold-up time",
+          "Battery backup provides secondary protection layer"
+        ],
+        "risks": [
+          "Must revert during thunderstorm warnings or grid advisories",
+          "Monthly transfer switch testing still required",
+          "Generator start sequence should be verified before enabling"
+        ],
+        "executeModal": {
+          "periodAverage": "68.3°F",
+          "periodDelta": "2.0°F below target"
+        }
+      }
+    ],
+    "digitalTwin": {
+      "compute": {
+        "title": "Compute Resources Twin",
+        "subtitle": "Queuing theory model for GPU/CPU workload prediction",
+        "metrics": {
+          "maxDemand": { "value": "2,134 kW", "delta": "↓ 9% from baseline" },
+          "heatGeneration": { "value": "195.7 kBTU/h", "delta": "Approaching limit" },
+          "queueDepth": { "value": "3,412 jobs", "delta": "18% deferrable" }
+        },
+        "gpuServers": {
+          "totalJobs": "6,218",
+          "completedJobs": "4,892",
+          "avgUtilization": "82.1%",
+          "steadyStateUtilization": "77.4%",
+          "averagePower": "967 W",
+          "peakPower": "1,412 W"
+        },
+        "cpuServers": {
+          "totalJobs": "15,834",
+          "completedJobs": "11,247",
+          "avgUtilization": "71.2%",
+          "steadyStateUtilization": "66.8%",
+          "averagePower": "289 W",
+          "peakPower": "425 W"
+        }
+      },
+      "hvac": {
+        "title": "HVAC System Twin",
+        "subtitle": "3D physics-based airflow and cooling simulation",
+        "metrics": {
+          "avgTemp": "70.2°F",
+          "coolingCap": "78%",
+          "airflow": "22.1k CFM",
+          "throttleRisk": "Medium"
+        },
+        "zoneTemperatures": [
+          { "zone": "A1", "baseline": 70.5, "modified": 72.8 },
+          { "zone": "A2", "baseline": 72.1, "modified": 74.0 },
+          { "zone": "B1", "baseline": 71.8, "modified": 73.6 },
+          { "zone": "B2", "baseline": 69.4, "modified": 72.1 },
+          { "zone": "C1", "baseline": 73.9, "modified": 75.2 },
+          { "zone": "C2", "baseline": 72.6, "modified": 74.1 },
+          { "zone": "D1", "baseline": 68.7, "modified": 71.5 },
+          { "zone": "D2", "baseline": 71.3, "modified": 72.9 }
+        ],
+        "thermalAnalysis": {
+          "hotspotLocation": "Zone C1 (Rack 22)",
+          "peakTemperature": "73.9°F",
+          "safetyMargin": "1.1°F below throttle"
+        }
+      },
+      "energyStorage": {
+        "title": "Energy Storage Twin",
+        "subtitle": "Battery state monitoring and peak shaving optimization",
+        "metrics": {
+          "stateOfCharge": "72.8%",
+          "degradation": "6.1%",
+          "peakSavings": "$4.8k",
+          "cyclesToday": "3.1"
+        },
+        "peakShaving": {
+          "nextPeakWindow": "16:00 - 21:00",
+          "dischargeTarget": "450 kW",
+          "estSavings": "$612"
+        },
+        "batteryHealth": {
+          "cycleCount": "2,634 / 5,000",
+          "capacityRetention": "93.9%",
+          "estEOL": "Q1 2028"
+        }
+      },
+      "insights": [
+        "Compute twin predicts 9% power reduction from server consolidation",
+        "HVAC twin shows Zone C1 approaching thermal limits - chiller adjustment helps",
+        "Energy storage twin recommends extended peak shaving during 16:00-21:00 window"
+      ]
+    }
+  },
+  "Alpha DC 3 - Huntington, WV": {
+    "recommendations": [
+      {
+        "id": "REC3061A",
+        "title": "Retire Legacy Storage Arrays",
+        "description": "8 legacy SAN arrays consuming 14 kW can be migrated to NVMe tier with 70% power reduction",
+        "impact": "14 kW power reduction",
+        "savingsMin": "$6,800",
+        "savingsMax": "$9,400",
+        "status": "MEDIUM",
+        "reasoning": [
+          "Legacy SAN arrays average 1.75 kW each with only 23% capacity utilization",
+          "NVMe flash tier has 60% available capacity for migration",
+          "IO latency improves from 4.2ms to 0.3ms for migrated workloads",
+          "3-year TCO analysis shows $180k savings from decommissioning"
+        ],
+        "risks": [
+          "Data migration requires 12-hour window per array",
+          "Legacy application compatibility must be validated",
+          "Backup retention policies need updating for new storage tier"
+        ],
+        "executeModal": {
+          "periodAverage": "69.4°F",
+          "periodDelta": "1.8°F below target"
+        }
+      },
+      {
+        "id": "REC3062B",
+        "title": "Hot Aisle Containment Repair",
+        "description": "Thermal scans show 3 containment breaches in Row D causing 8°F temperature differential",
+        "impact": "8°F thermal improvement",
+        "savingsMin": "$2,200",
+        "savingsMax": "$3,600",
+        "status": "LOW",
+        "reasoning": [
+          "Infrared imaging confirms gaps in curtains at Row D positions 4, 7, and 11",
+          "Hot air recirculation increasing inlet temps by 8°F in affected racks",
+          "CRAC units compensating with 15% additional fan speed",
+          "Repair materials cost under $800 with same-day installation"
+        ],
+        "risks": [
+          "Row D requires brief power-down of non-redundant equipment",
+          "Installation window of 2 hours during low-traffic period"
+        ],
+        "executeModal": {
+          "periodAverage": "72.1°F",
+          "periodDelta": "0.4°F above target"
+        }
+      },
+      {
+        "id": "REC3063C",
+        "title": "Batch Job Coalescing",
+        "description": "Combine 1,840 small batch jobs into 230 optimized job groups for better resource utilization",
+        "impact": "87% job count reduction",
+        "savingsMin": "$3,100",
+        "savingsMax": "$4,700",
+        "status": "LOW",
+        "reasoning": [
+          "Analysis shows 1,840 jobs under 5-minute runtime with similar resource profiles",
+          "Coalescing reduces scheduling overhead by 92%",
+          "Memory fragmentation decreases by 34% with grouped allocations",
+          "Slurm array jobs feature supports native coalescing"
+        ],
+        "risks": [
+          "Individual job tracking granularity is reduced",
+          "Failure in one job may affect others in the group",
+          "Requires tenant opt-in for affected workload classes"
+        ],
+        "executeModal": {
+          "periodAverage": "68.7°F",
+          "periodDelta": "2.5°F below target"
+        }
+      },
+      {
+        "id": "REC3064D",
+        "title": "Variable Speed Drive Upgrade",
+        "description": "Install VFDs on 4 constant-speed CRAC fans for demand-based cooling control",
+        "impact": "25% fan energy reduction",
+        "savingsMin": "$4,500",
+        "savingsMax": "$6,800",
+        "status": "MEDIUM",
+        "reasoning": [
+          "4 CRAC units running at 100% fan speed regardless of thermal load",
+          "Thermal modeling shows 60-75% fan speed sufficient for current loads",
+          "VFD installation ROI projected at 4.5 months",
+          "Noise reduction of 12 dB as secondary benefit"
+        ],
+        "risks": [
+          "Each CRAC requires 4-hour downtime for VFD installation",
+          "Backup cooling must cover during installation windows",
+          "VFD commissioning and tuning takes 1-2 weeks per unit"
+        ],
+        "executeModal": {
+          "periodAverage": "70.6°F",
+          "periodDelta": "1.2°F below target"
+        }
+      },
+      {
+        "id": "REC3065E",
+        "title": "Off-Peak Data Replication",
+        "description": "Shift cross-DC replication jobs to 11PM-5AM window when network and power costs are lowest",
+        "impact": "40% replication cost reduction",
+        "savingsMin": "$1,900",
+        "savingsMax": "$2,800",
+        "status": "LOW",
+        "reasoning": [
+          "Replication currently runs continuously consuming 180 Mbps sustained bandwidth",
+          "RPO analysis shows 6-hour lag is acceptable for 89% of replicated datasets",
+          "Network transit costs are 55% lower during off-peak hours",
+          "Power rates drop 38% between 11PM-5AM in Huntington grid zone"
+        ],
+        "risks": [
+          "Critical datasets must maintain real-time replication",
+          "Burst bandwidth requirements increase during replication window",
+          "DR failover testing must account for potential data lag"
+        ],
+        "executeModal": {
+          "periodAverage": "67.9°F",
+          "periodDelta": "2.8°F below target"
+        }
+      },
+      {
+        "id": "REC3066F",
+        "title": "Generator Test Schedule Optimization",
+        "description": "Align monthly generator tests with peak demand to offset grid power costs",
+        "impact": "Generator fuel cost offset",
+        "savingsMin": "$800",
+        "savingsMax": "$1,200",
+        "status": "LOW",
+        "reasoning": [
+          "Monthly generator tests currently run during off-peak (wasted fuel)",
+          "Running tests during peak demand offsets $800-$1,200 in grid charges",
+          "Generator load bank testing requirements still met",
+          "Fuel consumption remains identical - just shifts timing"
+        ],
+        "risks": [
+          "Generator availability for emergency use during test window",
+          "Automatic transfer switch must be verified before each test",
+          "Local noise ordinances may restrict daytime testing hours"
+        ],
+        "executeModal": {
+          "periodAverage": "69.0°F",
+          "periodDelta": "2.1°F below target"
+        }
+      }
+    ],
+    "digitalTwin": {
+      "compute": {
+        "title": "Compute Resources Twin",
+        "subtitle": "Queuing theory model for GPU/CPU workload prediction",
+        "metrics": {
+          "maxDemand": { "value": "1,523 kW", "delta": "↓ 15% from baseline" },
+          "heatGeneration": { "value": "142.8 kBTU/h", "delta": "Well within limits" },
+          "queueDepth": { "value": "2,156 jobs", "delta": "31% deferrable" }
+        },
+        "gpuServers": {
+          "totalJobs": "3,847",
+          "completedJobs": "2,918",
+          "avgUtilization": "68.7%",
+          "steadyStateUtilization": "63.4%",
+          "averagePower": "724 W",
+          "peakPower": "1,089 W"
+        },
+        "cpuServers": {
+          "totalJobs": "9,823",
+          "completedJobs": "7,456",
+          "avgUtilization": "57.2%",
+          "steadyStateUtilization": "52.8%",
+          "averagePower": "198 W",
+          "peakPower": "312 W"
+        }
+      },
+      "hvac": {
+        "title": "HVAC System Twin",
+        "subtitle": "3D physics-based airflow and cooling simulation",
+        "metrics": {
+          "avgTemp": "67.1°F",
+          "coolingCap": "65%",
+          "airflow": "15.8k CFM",
+          "throttleRisk": "Low"
+        },
+        "zoneTemperatures": [
+          { "zone": "A1", "baseline": 67.2, "modified": 70.1 },
+          { "zone": "A2", "baseline": 68.8, "modified": 71.4 },
+          { "zone": "B1", "baseline": 69.5, "modified": 72.0 },
+          { "zone": "B2", "baseline": 66.9, "modified": 70.2 },
+          { "zone": "C1", "baseline": 71.3, "modified": 73.1 },
+          { "zone": "C2", "baseline": 70.1, "modified": 72.4 },
+          { "zone": "D1", "baseline": 65.8, "modified": 69.5 },
+          { "zone": "D2", "baseline": 67.4, "modified": 70.8 }
+        ],
+        "thermalAnalysis": {
+          "hotspotLocation": "Zone C1 (Rack 8)",
+          "peakTemperature": "71.3°F",
+          "safetyMargin": "5.7°F below throttle"
+        }
+      },
+      "energyStorage": {
+        "title": "Energy Storage Twin",
+        "subtitle": "Battery state monitoring and peak shaving optimization",
+        "metrics": {
+          "stateOfCharge": "91.6%",
+          "degradation": "2.8%",
+          "peakSavings": "$2.1k",
+          "cyclesToday": "1.8"
+        },
+        "peakShaving": {
+          "nextPeakWindow": "17:00 - 21:00",
+          "dischargeTarget": "240 kW",
+          "estSavings": "$328"
+        },
+        "batteryHealth": {
+          "cycleCount": "1,234 / 5,000",
+          "capacityRetention": "97.2%",
+          "estEOL": "Q1 2029"
+        }
+      },
+      "insights": [
+        "Compute twin predicts 15% power reduction from storage retirement and job coalescing",
+        "HVAC twin confirms 5.7°F safety margin allows VFD fan speed reduction",
+        "Energy storage twin shows excellent battery health with conservative cycling"
+      ]
+    }
+  }
+}

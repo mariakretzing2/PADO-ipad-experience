@@ -1,0 +1,421 @@
+{
+  "dataCenters": [
+    {
+      "id": 1,
+      "name": "Alpha DC 1 - Charleston, WV",
+      "area": "2,345 sqft",
+      "tenants": 34,
+      "powerAllotted": "0.5 MW",
+      "powerUtilization": "40%",
+      "performanceMetrics": {
+        "1month": {
+          "overall": { "value": 8, "label": "facility utilization" },
+          "power": { "initial": 320, "current": 346, "change": 8.0 },
+          "valueRealized": 7200,
+          "recommendationsAccepted": 1
+        },
+        "3months": {
+          "overall": { "value": 15, "label": "facility utilization" },
+          "power": { "initial": 320, "current": 425, "change": 15.0 },
+          "valueRealized": 28900,
+          "recommendationsAccepted": 3
+        },
+        "6months": {
+          "overall": { "value": 28, "label": "facility utilization" },
+          "power": { "initial": 320, "current": 520, "change": 28.0 },
+          "valueRealized": 64200,
+          "recommendationsAccepted": 7
+        },
+        "12months": {
+          "overall": { "value": 47, "label": "facility utilization" },
+          "power": { "initial": 320, "current": 670, "change": 47.0 },
+          "valueRealized": 142500,
+          "recommendationsAccepted": 15
+        }
+      },
+      "operationalKPIs": {
+        "pue": 1.42,
+        "cracLoad": 60,
+        "chillerLoad": 55,
+        "rti": 96,
+        "rackCoolingIndexHi": 97,
+        "rackCoolingIndexLo": 96,
+        "facilityTemp": 72,
+        "humidity": 45,
+        "itEquipmentUtil": 82,
+        "renewableEnergy": 0.32,
+        "carbonUsage": 0.28,
+        "waterUsage": 1.8
+      },
+      "itMetrics": {
+        "gpuUtil": 68,
+        "cpuUtil": 54,
+        "revenuePerSqft": 2847,
+        "gpuCount": 1024,
+        "cpuCount": 12480,
+        "tokensPerSqft": 89
+      },
+      "itResources": {
+        "totalJobs": 342156,
+        "runningJobs": 189432,
+        "pendingJobs": 145821,
+        "completedToday": 6903,
+        "totalTenants": 127,
+        "cpuLoad": 68.4,
+        "gpuLoad": 82.7,
+        "memoryUsage": 76.2,
+        "networkThroughput": 284,
+        "storageIO": 1.2
+      },
+      "topTenants": [
+        { "name": "University of Phoenix", "jobs": 28451, "cpus": 185632, "gpus": 12840, "usage": 18.2 },
+        { "name": "Bob Evans Farms", "jobs": 24387, "cpus": 156488, "gpus": 4210, "usage": 15.8 },
+        { "name": "Stanley Steemer", "jobs": 19234, "cpus": 142560, "gpus": 8920, "usage": 12.9 },
+        { "name": "Prodigo Solutions", "jobs": 16892, "cpus": 128744, "gpus": 10240, "usage": 11.2 },
+        { "name": "TopRx", "jobs": 15678, "cpus": 98432, "gpus": 6780, "usage": 9.8 },
+        { "name": "Ultimate Home Services (UHS)", "jobs": 12445, "cpus": 112896, "gpus": 1560, "usage": 8.5 },
+        { "name": "Perks WW", "jobs": 11203, "cpus": 89632, "gpus": 2840, "usage": 7.4 },
+        { "name": "Phoenix Services, LLC", "jobs": 9876, "cpus": 76544, "gpus": 5120, "usage": 6.1 }
+      ],
+      "sampleJobs": [
+        { "id": "job-342156", "name": "Deep Learning Model Training", "partition": "gpu", "nodes": 16, "cpus": 256, "gpus": 64, "state": "RUNNING", "runtime": "4:12:45", "tenant": "University of Phoenix", "priority": "Critical", "pausable": false, "cpuLoad": 94, "gpuLoad": 98 },
+        { "id": "job-342155", "name": "Financial Risk Analysis", "partition": "compute", "nodes": 32, "cpus": 512, "gpus": 0, "state": "RUNNING", "runtime": "2:38:22", "tenant": "Bob Evans Farms", "priority": "High", "pausable": false, "cpuLoad": 87, "gpuLoad": 0 },
+        { "id": "job-342154", "name": "Video Rendering Pipeline", "partition": "gpu", "nodes": 8, "cpus": 128, "gpus": 32, "state": "RUNNING", "runtime": "1:45:18", "tenant": "Stanley Steemer", "priority": "Medium", "pausable": true, "cpuLoad": 72, "gpuLoad": 89 },
+        { "id": "job-342153", "name": "Genomic Sequence Analysis", "partition": "compute", "nodes": 24, "cpus": 384, "gpus": 0, "state": "RUNNING", "runtime": "6:22:11", "tenant": "Prodigo Solutions", "priority": "High", "pausable": false, "cpuLoad": 91, "gpuLoad": 0 },
+        { "id": "job-342152", "name": "Autonomous Vehicle Simulation", "partition": "gpu", "nodes": 12, "cpus": 192, "gpus": 48, "state": "RUNNING", "runtime": "3:15:33", "tenant": "TopRx", "priority": "Critical", "pausable": false, "cpuLoad": 85, "gpuLoad": 95 },
+        { "id": "job-342151", "name": "Climate Model Prediction", "partition": "compute", "nodes": 48, "cpus": 768, "gpus": 0, "state": "RUNNING", "runtime": "8:47:56", "tenant": "Ultimate Home Services (UHS)", "priority": "Medium", "pausable": true, "cpuLoad": 78, "gpuLoad": 0 },
+        { "id": "job-342150", "name": "Fraud Detection ML", "partition": "gpu", "nodes": 6, "cpus": 96, "gpus": 24, "state": "RUNNING", "runtime": "1:22:45", "tenant": "Perks WW", "priority": "High", "pausable": false, "cpuLoad": 82, "gpuLoad": 88 },
+        { "id": "job-342149", "name": "Drug Discovery Modeling", "partition": "gpu", "nodes": 10, "cpus": 160, "gpus": 40, "state": "RUNNING", "runtime": "5:33:12", "tenant": "Phoenix Services, LLC", "priority": "Critical", "pausable": false, "cpuLoad": 89, "gpuLoad": 92 },
+        { "id": "job-342148", "name": "Customer Analytics Batch", "partition": "batch", "nodes": 4, "cpus": 64, "gpus": 0, "state": "RUNNING", "runtime": "0:48:33", "tenant": "University of Phoenix", "priority": "Low", "pausable": true, "cpuLoad": 54, "gpuLoad": 0 },
+        { "id": "job-342147", "name": "Image Recognition Training", "partition": "gpu", "nodes": 8, "cpus": 128, "gpus": 32, "state": "RUNNING", "runtime": "2:11:29", "tenant": "Bob Evans Farms", "priority": "Medium", "pausable": true, "cpuLoad": 76, "gpuLoad": 84 },
+        { "id": "job-342146", "name": "Supply Chain Optimization", "partition": "compute", "nodes": 16, "cpus": 256, "gpus": 0, "state": "RUNNING", "runtime": "3:45:18", "tenant": "Stanley Steemer", "priority": "High", "pausable": false, "cpuLoad": 83, "gpuLoad": 0 },
+        { "id": "job-342145", "name": "Game Physics Simulation", "partition": "gpu", "nodes": 4, "cpus": 64, "gpus": 16, "state": "RUNNING", "runtime": "1:33:42", "tenant": "Prodigo Solutions", "priority": "Low", "pausable": true, "cpuLoad": 68, "gpuLoad": 79 },
+        { "id": "job-342144", "name": "Quantum Circuit Simulation", "partition": "compute", "nodes": 64, "cpus": 1024, "gpus": 0, "state": "PENDING", "runtime": "-", "tenant": "TopRx", "priority": "Critical", "pausable": false, "cpuLoad": 0, "gpuLoad": 0 },
+        { "id": "job-342143", "name": "NLP Model Fine-tuning", "partition": "gpu", "nodes": 12, "cpus": 192, "gpus": 48, "state": "RUNNING", "runtime": "4:28:15", "tenant": "Ultimate Home Services (UHS)", "priority": "High", "pausable": false, "cpuLoad": 88, "gpuLoad": 93 },
+        { "id": "job-342142", "name": "Medical Imaging Analysis", "partition": "gpu", "nodes": 6, "cpus": 96, "gpus": 24, "state": "RUNNING", "runtime": "2:56:38", "tenant": "Perks WW", "priority": "High", "pausable": false, "cpuLoad": 81, "gpuLoad": 86 },
+        { "id": "job-342141", "name": "Traffic Pattern Analysis", "partition": "compute", "nodes": 8, "cpus": 128, "gpus": 0, "state": "RUNNING", "runtime": "1:14:22", "tenant": "Phoenix Services, LLC", "priority": "Medium", "pausable": true, "cpuLoad": 65, "gpuLoad": 0 },
+        { "id": "job-342140", "name": "3D Asset Rendering", "partition": "gpu", "nodes": 4, "cpus": 64, "gpus": 16, "state": "RUNNING", "runtime": "0:52:11", "tenant": "University of Phoenix", "priority": "Low", "pausable": true, "cpuLoad": 58, "gpuLoad": 74 },
+        { "id": "job-342139", "name": "Portfolio Risk Modeling", "partition": "compute", "nodes": 12, "cpus": 192, "gpus": 0, "state": "RUNNING", "runtime": "3:18:44", "tenant": "Bob Evans Farms", "priority": "Medium", "pausable": true, "cpuLoad": 71, "gpuLoad": 0 },
+        { "id": "job-342138", "name": "Recommendation Engine Training", "partition": "gpu", "nodes": 8, "cpus": 128, "gpus": 32, "state": "RUNNING", "runtime": "2:42:55", "tenant": "Stanley Steemer", "priority": "Medium", "pausable": true, "cpuLoad": 74, "gpuLoad": 82 },
+        { "id": "job-342137", "name": "Log Processing Pipeline", "partition": "batch", "nodes": 2, "cpus": 32, "gpus": 0, "state": "RUNNING", "runtime": "0:35:18", "tenant": "Prodigo Solutions", "priority": "Low", "pausable": true, "cpuLoad": 45, "gpuLoad": 0 }
+      ],
+      "floorMap": {
+        "gridRows": 8,
+        "gridCols": 10,
+        "aisleColumns": [3, 6],
+        "aisleRule": "even",
+        "tempRange": { "min": 65, "max": 75 },
+        "loadRange": { "min": 40, "max": 95 },
+        "powerRange": { "min": 3.2, "max": 8.0 },
+        "zones": [
+          { "name": "Zone A", "startCol": 0, "endCol": 2 },
+          { "name": "Zone B", "startCol": 4, "endCol": 5 },
+          { "name": "Zone C", "startCol": 7, "endCol": 9 }
+        ],
+        "sensors": [
+          { "id": "TS-1", "gridX": 1.5, "gridY": 2, "zone": "A", "temperature": 67.4, "humidity": 48.2, "type": "ambient" },
+          { "id": "TS-2", "gridX": 1.5, "gridY": 5, "zone": "A", "temperature": 69.1, "humidity": 51.3, "type": "ambient" },
+          { "id": "TS-3", "gridX": 4.5, "gridY": 2, "zone": "B", "temperature": 70.8, "humidity": 45.7, "type": "ambient" },
+          { "id": "TS-4", "gridX": 4.5, "gridY": 5, "zone": "B", "temperature": 68.3, "humidity": 52.1, "type": "ambient" },
+          { "id": "TS-5", "gridX": 4.5, "gridY": 7, "zone": "B", "temperature": 71.2, "humidity": 44.8, "type": "ambient" },
+          { "id": "TS-6", "gridX": 7.5, "gridY": 2, "zone": "C", "temperature": 66.9, "humidity": 50.4, "type": "ambient" },
+          { "id": "TS-7", "gridX": 7.5, "gridY": 5, "zone": "C", "temperature": 69.7, "humidity": 47.6, "type": "ambient" },
+          { "id": "TS-8", "gridX": 7.5, "gridY": 7, "zone": "C", "temperature": 70.5, "humidity": 49.3, "type": "ambient" }
+        ],
+        "cracUnits": [
+          { "id": "CRAC-1", "gridX": -1, "gridY": -1, "supplyTemp": 57.2, "returnTemp": 74.8, "airflow": 9200, "power": 52 },
+          { "id": "CRAC-2", "gridX": 5, "gridY": -1, "supplyTemp": 56.1, "returnTemp": 73.4, "airflow": 8800, "power": 49 },
+          { "id": "CRAC-3", "gridX": 10, "gridY": -1, "supplyTemp": 58.4, "returnTemp": 76.1, "airflow": 9500, "power": 54 },
+          { "id": "CRAC-4", "gridX": -1, "gridY": 8.5, "supplyTemp": 57.8, "returnTemp": 75.2, "airflow": 9100, "power": 51 },
+          { "id": "CRAC-5", "gridX": 10, "gridY": 8.5, "supplyTemp": 56.9, "returnTemp": 74.1, "airflow": 8900, "power": 50 }
+        ],
+        "chillers": [
+          { "id": "CHILLER-1", "gridX": -2, "gridY": 3, "supplyTemp": 43.5, "returnTemp": 56.2, "capacity": 500, "load": 72, "power": 358 },
+          { "id": "CHILLER-2", "gridX": -2, "gridY": 5, "supplyTemp": 44.1, "returnTemp": 57.8, "capacity": 500, "load": 68, "power": 342 }
+        ]
+      },
+      "environmental": {
+        "avgTemp": 72.1,
+        "humidity": 52,
+        "airflow": 920
+      }
+    },
+    {
+      "id": 2,
+      "name": "Alpha DC 2 - Ashburn, WV",
+      "area": "1,400 sqft",
+      "tenants": 11,
+      "powerAllotted": "0.1 MW",
+      "powerUtilization": "62%",
+      "performanceMetrics": {
+        "1month": {
+          "overall": { "value": 5, "label": "facility utilization" },
+          "power": { "initial": 85, "current": 89, "change": 5.0 },
+          "valueRealized": 3100,
+          "recommendationsAccepted": 1
+        },
+        "3months": {
+          "overall": { "value": 12, "label": "facility utilization" },
+          "power": { "initial": 85, "current": 95, "change": 12.0 },
+          "valueRealized": 11400,
+          "recommendationsAccepted": 2
+        },
+        "6months": {
+          "overall": { "value": 22, "label": "facility utilization" },
+          "power": { "initial": 85, "current": 104, "change": 22.0 },
+          "valueRealized": 27800,
+          "recommendationsAccepted": 5
+        },
+        "12months": {
+          "overall": { "value": 38, "label": "facility utilization" },
+          "power": { "initial": 85, "current": 117, "change": 38.0 },
+          "valueRealized": 58200,
+          "recommendationsAccepted": 11
+        }
+      },
+      "operationalKPIs": {
+        "pue": 1.38,
+        "cracLoad": 52,
+        "chillerLoad": 48,
+        "rti": 102,
+        "rackCoolingIndexHi": 98,
+        "rackCoolingIndexLo": 97,
+        "facilityTemp": 70,
+        "humidity": 48,
+        "itEquipmentUtil": 78,
+        "renewableEnergy": 0.28,
+        "carbonUsage": 0.31,
+        "waterUsage": 1.6
+      },
+      "itMetrics": {
+        "gpuUtil": 72,
+        "cpuUtil": 61,
+        "revenuePerSqft": 3120,
+        "gpuCount": 256,
+        "cpuCount": 3200,
+        "tokensPerSqft": 102
+      },
+      "itResources": {
+        "totalJobs": 87432,
+        "runningJobs": 48215,
+        "pendingJobs": 36102,
+        "completedToday": 3115,
+        "totalTenants": 42,
+        "cpuLoad": 72.1,
+        "gpuLoad": 78.4,
+        "memoryUsage": 69.8,
+        "networkThroughput": 156,
+        "storageIO": 0.8
+      },
+      "topTenants": [
+        { "name": "Battelle for Kids", "jobs": 7832, "cpus": 42180, "gpus": 3240, "usage": 21.4 },
+        { "name": "Miles Technologies", "jobs": 6541, "cpus": 38920, "gpus": 1840, "usage": 17.2 },
+        { "name": "DataFlow Systems", "jobs": 5210, "cpus": 31456, "gpus": 2560, "usage": 14.6 },
+        { "name": "CloudScale Ltd", "jobs": 4387, "cpus": 27840, "gpus": 960, "usage": 11.9 },
+        { "name": "AI Innovations", "jobs": 3942, "cpus": 24512, "gpus": 4120, "usage": 10.3 },
+        { "name": "SecureCloud Enterprises", "jobs": 3215, "cpus": 19872, "gpus": 720, "usage": 8.7 },
+        { "name": "FinServe Group", "jobs": 2876, "cpus": 16240, "gpus": 1280, "usage": 7.1 },
+        { "name": "GreenEnergy Analytics", "jobs": 2104, "cpus": 12480, "gpus": 540, "usage": 5.8 }
+      ],
+      "sampleJobs": [
+        { "id": "job-087401", "name": "Cybersecurity Threat Analysis", "partition": "compute", "nodes": 8, "cpus": 128, "gpus": 0, "state": "RUNNING", "runtime": "1:45:12", "tenant": "Battelle for Kids", "priority": "Critical", "pausable": false, "cpuLoad": 91, "gpuLoad": 0 },
+        { "id": "job-087400", "name": "Cloud Migration Batch", "partition": "batch", "nodes": 4, "cpus": 64, "gpus": 0, "state": "RUNNING", "runtime": "0:32:18", "tenant": "Miles Technologies", "priority": "High", "pausable": true, "cpuLoad": 62, "gpuLoad": 0 },
+        { "id": "job-087399", "name": "Data Lake ETL Pipeline", "partition": "compute", "nodes": 12, "cpus": 192, "gpus": 0, "state": "RUNNING", "runtime": "3:18:44", "tenant": "DataFlow Systems", "priority": "High", "pausable": false, "cpuLoad": 84, "gpuLoad": 0 },
+        { "id": "job-087398", "name": "Sentiment Analysis Model", "partition": "gpu", "nodes": 4, "cpus": 64, "gpus": 16, "state": "RUNNING", "runtime": "2:05:33", "tenant": "CloudScale Ltd", "priority": "Medium", "pausable": true, "cpuLoad": 58, "gpuLoad": 76 },
+        { "id": "job-087397", "name": "Computer Vision Training", "partition": "gpu", "nodes": 6, "cpus": 96, "gpus": 24, "state": "RUNNING", "runtime": "5:42:11", "tenant": "AI Innovations", "priority": "Critical", "pausable": false, "cpuLoad": 79, "gpuLoad": 94 },
+        { "id": "job-087396", "name": "Encryption Key Generation", "partition": "compute", "nodes": 2, "cpus": 32, "gpus": 0, "state": "RUNNING", "runtime": "0:18:45", "tenant": "SecureCloud Enterprises", "priority": "High", "pausable": false, "cpuLoad": 96, "gpuLoad": 0 },
+        { "id": "job-087395", "name": "Transaction Processing", "partition": "batch", "nodes": 8, "cpus": 128, "gpus": 0, "state": "RUNNING", "runtime": "1:12:33", "tenant": "FinServe Group", "priority": "Critical", "pausable": false, "cpuLoad": 88, "gpuLoad": 0 },
+        { "id": "job-087394", "name": "Solar Panel Output Modeling", "partition": "gpu", "nodes": 3, "cpus": 48, "gpus": 12, "state": "RUNNING", "runtime": "4:28:15", "tenant": "GreenEnergy Analytics", "priority": "Medium", "pausable": true, "cpuLoad": 52, "gpuLoad": 71 },
+        { "id": "job-087393", "name": "Student Record Analytics", "partition": "batch", "nodes": 2, "cpus": 32, "gpus": 0, "state": "RUNNING", "runtime": "0:44:22", "tenant": "Battelle for Kids", "priority": "Low", "pausable": true, "cpuLoad": 38, "gpuLoad": 0 },
+        { "id": "job-087392", "name": "Infrastructure Monitoring", "partition": "compute", "nodes": 4, "cpus": 64, "gpus": 0, "state": "RUNNING", "runtime": "7:15:08", "tenant": "Miles Technologies", "priority": "Medium", "pausable": true, "cpuLoad": 47, "gpuLoad": 0 },
+        { "id": "job-087391", "name": "Real-time Stream Processing", "partition": "compute", "nodes": 6, "cpus": 96, "gpus": 0, "state": "RUNNING", "runtime": "2:33:41", "tenant": "DataFlow Systems", "priority": "High", "pausable": false, "cpuLoad": 73, "gpuLoad": 0 },
+        { "id": "job-087390", "name": "Kubernetes Cluster Scaling", "partition": "compute", "nodes": 10, "cpus": 160, "gpus": 0, "state": "PENDING", "runtime": "-", "tenant": "CloudScale Ltd", "priority": "High", "pausable": false, "cpuLoad": 0, "gpuLoad": 0 },
+        { "id": "job-087389", "name": "Reinforcement Learning Sim", "partition": "gpu", "nodes": 4, "cpus": 64, "gpus": 16, "state": "RUNNING", "runtime": "3:51:29", "tenant": "AI Innovations", "priority": "Medium", "pausable": true, "cpuLoad": 66, "gpuLoad": 82 },
+        { "id": "job-087388", "name": "DDoS Pattern Detection", "partition": "compute", "nodes": 6, "cpus": 96, "gpus": 0, "state": "RUNNING", "runtime": "1:28:55", "tenant": "SecureCloud Enterprises", "priority": "Critical", "pausable": false, "cpuLoad": 92, "gpuLoad": 0 },
+        { "id": "job-087387", "name": "Credit Scoring Model", "partition": "gpu", "nodes": 2, "cpus": 32, "gpus": 8, "state": "RUNNING", "runtime": "0:55:12", "tenant": "FinServe Group", "priority": "Medium", "pausable": true, "cpuLoad": 61, "gpuLoad": 68 },
+        { "id": "job-087386", "name": "Wind Farm Simulation", "partition": "gpu", "nodes": 4, "cpus": 64, "gpus": 16, "state": "PENDING", "runtime": "-", "tenant": "GreenEnergy Analytics", "priority": "Low", "pausable": true, "cpuLoad": 0, "gpuLoad": 0 },
+        { "id": "job-087385", "name": "Compliance Report Generation", "partition": "batch", "nodes": 2, "cpus": 32, "gpus": 0, "state": "RUNNING", "runtime": "0:22:38", "tenant": "Battelle for Kids", "priority": "Low", "pausable": true, "cpuLoad": 34, "gpuLoad": 0 },
+        { "id": "job-087384", "name": "Network Topology Mapping", "partition": "compute", "nodes": 3, "cpus": 48, "gpus": 0, "state": "RUNNING", "runtime": "1:04:19", "tenant": "Miles Technologies", "priority": "Medium", "pausable": true, "cpuLoad": 55, "gpuLoad": 0 },
+        { "id": "job-087383", "name": "Data Warehouse Sync", "partition": "batch", "nodes": 6, "cpus": 96, "gpus": 0, "state": "RUNNING", "runtime": "2:15:44", "tenant": "DataFlow Systems", "priority": "High", "pausable": false, "cpuLoad": 78, "gpuLoad": 0 },
+        { "id": "job-087382", "name": "API Load Testing", "partition": "compute", "nodes": 4, "cpus": 64, "gpus": 0, "state": "RUNNING", "runtime": "0:41:27", "tenant": "CloudScale Ltd", "priority": "Low", "pausable": true, "cpuLoad": 42, "gpuLoad": 0 }
+      ],
+      "floorMap": {
+        "gridRows": 6,
+        "gridCols": 8,
+        "aisleColumns": [3],
+        "aisleRule": "even",
+        "tempRange": { "min": 63, "max": 72 },
+        "loadRange": { "min": 45, "max": 90 },
+        "powerRange": { "min": 2.8, "max": 6.5 },
+        "zones": [
+          { "name": "Zone A", "startCol": 0, "endCol": 2 },
+          { "name": "Zone B", "startCol": 4, "endCol": 7 }
+        ],
+        "sensors": [
+          { "id": "TS-1", "gridX": 1.5, "gridY": 1.5, "zone": "A", "temperature": 65.8, "humidity": 46.1, "type": "ambient" },
+          { "id": "TS-2", "gridX": 1.5, "gridY": 4, "zone": "A", "temperature": 67.2, "humidity": 48.9, "type": "ambient" },
+          { "id": "TS-3", "gridX": 5.5, "gridY": 1.5, "zone": "B", "temperature": 66.4, "humidity": 50.3, "type": "ambient" },
+          { "id": "TS-4", "gridX": 5.5, "gridY": 4, "zone": "B", "temperature": 68.1, "humidity": 47.5, "type": "ambient" }
+        ],
+        "cracUnits": [
+          { "id": "CRAC-1", "gridX": -1, "gridY": -1, "supplyTemp": 55.8, "returnTemp": 71.2, "airflow": 7800, "power": 38 },
+          { "id": "CRAC-2", "gridX": 8, "gridY": -1, "supplyTemp": 56.4, "returnTemp": 72.5, "airflow": 7500, "power": 36 },
+          { "id": "CRAC-3", "gridX": -1, "gridY": 6.5, "supplyTemp": 55.2, "returnTemp": 70.8, "airflow": 7600, "power": 37 }
+        ],
+        "chillers": [
+          { "id": "CHILLER-1", "gridX": -2, "gridY": 2.5, "supplyTemp": 42.8, "returnTemp": 54.6, "capacity": 300, "load": 58, "power": 245 }
+        ]
+      },
+      "environmental": {
+        "avgTemp": 70.5,
+        "humidity": 48,
+        "airflow": 850
+      }
+    },
+    {
+      "id": 3,
+      "name": "Alpha DC 3 - Huntington, WV",
+      "area": "12,500 sqft",
+      "tenants": 21,
+      "powerAllotted": "2.0 MW",
+      "powerUtilization": "37%",
+      "performanceMetrics": {
+        "1month": {
+          "overall": { "value": 11, "label": "facility utilization" },
+          "power": { "initial": 1480, "current": 1643, "change": 11.0 },
+          "valueRealized": 18500,
+          "recommendationsAccepted": 2
+        },
+        "3months": {
+          "overall": { "value": 19, "label": "facility utilization" },
+          "power": { "initial": 1480, "current": 1761, "change": 19.0 },
+          "valueRealized": 52300,
+          "recommendationsAccepted": 4
+        },
+        "6months": {
+          "overall": { "value": 34, "label": "facility utilization" },
+          "power": { "initial": 1480, "current": 1983, "change": 34.0 },
+          "valueRealized": 118700,
+          "recommendationsAccepted": 9
+        },
+        "12months": {
+          "overall": { "value": 56, "label": "facility utilization" },
+          "power": { "initial": 1480, "current": 2309, "change": 56.0 },
+          "valueRealized": 248900,
+          "recommendationsAccepted": 19
+        }
+      },
+      "operationalKPIs": {
+        "pue": 1.51,
+        "cracLoad": 68,
+        "chillerLoad": 62,
+        "rti": 91,
+        "rackCoolingIndexHi": 95,
+        "rackCoolingIndexLo": 93,
+        "facilityTemp": 74,
+        "humidity": 42,
+        "itEquipmentUtil": 86,
+        "renewableEnergy": 0.41,
+        "carbonUsage": 0.24,
+        "waterUsage": 2.1
+      },
+      "itMetrics": {
+        "gpuUtil": 64,
+        "cpuUtil": 48,
+        "revenuePerSqft": 2450,
+        "gpuCount": 4096,
+        "cpuCount": 48000,
+        "tokensPerSqft": 76
+      },
+      "itResources": {
+        "totalJobs": 528741,
+        "runningJobs": 294518,
+        "pendingJobs": 221847,
+        "completedToday": 12376,
+        "totalTenants": 215,
+        "cpuLoad": 61.8,
+        "gpuLoad": 87.3,
+        "memoryUsage": 81.5,
+        "networkThroughput": 412,
+        "storageIO": 1.8
+      },
+      "topTenants": [
+        { "name": "Quantum Computing Co", "jobs": 42187, "cpus": 312480, "gpus": 18640, "usage": 16.8 },
+        { "name": "BioTech Research", "jobs": 38924, "cpus": 284160, "gpus": 14280, "usage": 14.5 },
+        { "name": "MediaStream Networks", "jobs": 34512, "cpus": 256320, "gpus": 9840, "usage": 12.7 },
+        { "name": "AutoDrive Systems", "jobs": 31876, "cpus": 228544, "gpus": 22160, "usage": 11.3 },
+        { "name": "Prodigo Solutions", "jobs": 27341, "cpus": 198720, "gpus": 7520, "usage": 9.6 },
+        { "name": "Battelle for Kids", "jobs": 24108, "cpus": 176384, "gpus": 5840, "usage": 8.9 },
+        { "name": "Stanley Steemer", "jobs": 19542, "cpus": 142080, "gpus": 11360, "usage": 7.4 },
+        { "name": "TopRx", "jobs": 16893, "cpus": 118400, "gpus": 3920, "usage": 6.2 }
+      ],
+      "sampleJobs": [
+        { "id": "job-528701", "name": "Quantum Error Correction Sim", "partition": "gpu", "nodes": 32, "cpus": 512, "gpus": 128, "state": "RUNNING", "runtime": "11:22:45", "tenant": "Quantum Computing Co", "priority": "Critical", "pausable": false, "cpuLoad": 97, "gpuLoad": 99 },
+        { "id": "job-528700", "name": "Protein Folding Analysis", "partition": "gpu", "nodes": 24, "cpus": 384, "gpus": 96, "state": "RUNNING", "runtime": "8:15:33", "tenant": "BioTech Research", "priority": "Critical", "pausable": false, "cpuLoad": 93, "gpuLoad": 96 },
+        { "id": "job-528699", "name": "4K Video Transcoding Farm", "partition": "gpu", "nodes": 16, "cpus": 256, "gpus": 64, "state": "RUNNING", "runtime": "3:42:18", "tenant": "MediaStream Networks", "priority": "High", "pausable": true, "cpuLoad": 81, "gpuLoad": 91 },
+        { "id": "job-528698", "name": "LiDAR Point Cloud Processing", "partition": "gpu", "nodes": 20, "cpus": 320, "gpus": 80, "state": "RUNNING", "runtime": "6:58:11", "tenant": "AutoDrive Systems", "priority": "Critical", "pausable": false, "cpuLoad": 88, "gpuLoad": 94 },
+        { "id": "job-528697", "name": "ERP Data Migration", "partition": "compute", "nodes": 36, "cpus": 576, "gpus": 0, "state": "RUNNING", "runtime": "4:33:27", "tenant": "Prodigo Solutions", "priority": "High", "pausable": false, "cpuLoad": 82, "gpuLoad": 0 },
+        { "id": "job-528696", "name": "Educational Platform Analytics", "partition": "compute", "nodes": 14, "cpus": 224, "gpus": 0, "state": "RUNNING", "runtime": "2:14:52", "tenant": "Battelle for Kids", "priority": "Medium", "pausable": true, "cpuLoad": 67, "gpuLoad": 0 },
+        { "id": "job-528695", "name": "Industrial IoT Processing", "partition": "compute", "nodes": 18, "cpus": 288, "gpus": 0, "state": "RUNNING", "runtime": "5:47:33", "tenant": "Stanley Steemer", "priority": "High", "pausable": false, "cpuLoad": 75, "gpuLoad": 0 },
+        { "id": "job-528694", "name": "Pharmaceutical Supply Chain", "partition": "batch", "nodes": 8, "cpus": 128, "gpus": 0, "state": "RUNNING", "runtime": "1:28:44", "tenant": "TopRx", "priority": "High", "pausable": true, "cpuLoad": 63, "gpuLoad": 0 },
+        { "id": "job-528693", "name": "Qubit Simulation Array", "partition": "gpu", "nodes": 48, "cpus": 768, "gpus": 192, "state": "RUNNING", "runtime": "14:05:18", "tenant": "Quantum Computing Co", "priority": "Critical", "pausable": false, "cpuLoad": 95, "gpuLoad": 98 },
+        { "id": "job-528692", "name": "Gene Therapy Modeling", "partition": "gpu", "nodes": 12, "cpus": 192, "gpus": 48, "state": "RUNNING", "runtime": "7:32:09", "tenant": "BioTech Research", "priority": "High", "pausable": false, "cpuLoad": 86, "gpuLoad": 91 },
+        { "id": "job-528691", "name": "Live Streaming CDN Optimizer", "partition": "compute", "nodes": 10, "cpus": 160, "gpus": 0, "state": "RUNNING", "runtime": "1:55:41", "tenant": "MediaStream Networks", "priority": "Medium", "pausable": true, "cpuLoad": 59, "gpuLoad": 0 },
+        { "id": "job-528690", "name": "Autonomous Fleet Coordination", "partition": "gpu", "nodes": 14, "cpus": 224, "gpus": 56, "state": "RUNNING", "runtime": "4:18:27", "tenant": "AutoDrive Systems", "priority": "High", "pausable": false, "cpuLoad": 77, "gpuLoad": 88 },
+        { "id": "job-528689", "name": "Warehouse Inventory Optimization", "partition": "compute", "nodes": 22, "cpus": 352, "gpus": 0, "state": "PENDING", "runtime": "-", "tenant": "Prodigo Solutions", "priority": "Medium", "pausable": true, "cpuLoad": 0, "gpuLoad": 0 },
+        { "id": "job-528688", "name": "Curriculum Recommendation Engine", "partition": "gpu", "nodes": 6, "cpus": 96, "gpus": 24, "state": "RUNNING", "runtime": "3:11:56", "tenant": "Battelle for Kids", "priority": "Medium", "pausable": true, "cpuLoad": 64, "gpuLoad": 79 },
+        { "id": "job-528687", "name": "Equipment Maintenance Predictor", "partition": "compute", "nodes": 8, "cpus": 128, "gpus": 0, "state": "RUNNING", "runtime": "2:44:13", "tenant": "Stanley Steemer", "priority": "Low", "pausable": true, "cpuLoad": 51, "gpuLoad": 0 },
+        { "id": "job-528686", "name": "Drug Interaction Screening", "partition": "gpu", "nodes": 10, "cpus": 160, "gpus": 40, "state": "RUNNING", "runtime": "5:08:34", "tenant": "TopRx", "priority": "Critical", "pausable": false, "cpuLoad": 90, "gpuLoad": 93 },
+        { "id": "job-528685", "name": "Quantum Cryptography Test", "partition": "gpu", "nodes": 28, "cpus": 448, "gpus": 112, "state": "PENDING", "runtime": "-", "tenant": "Quantum Computing Co", "priority": "High", "pausable": false, "cpuLoad": 0, "gpuLoad": 0 },
+        { "id": "job-528684", "name": "Clinical Trial Data Analysis", "partition": "compute", "nodes": 16, "cpus": 256, "gpus": 0, "state": "RUNNING", "runtime": "3:37:22", "tenant": "BioTech Research", "priority": "High", "pausable": false, "cpuLoad": 74, "gpuLoad": 0 },
+        { "id": "job-528683", "name": "Content Delivery Optimization", "partition": "compute", "nodes": 6, "cpus": 96, "gpus": 0, "state": "RUNNING", "runtime": "0:58:47", "tenant": "MediaStream Networks", "priority": "Low", "pausable": true, "cpuLoad": 43, "gpuLoad": 0 },
+        { "id": "job-528682", "name": "HD Map Generation Pipeline", "partition": "gpu", "nodes": 18, "cpus": 288, "gpus": 72, "state": "RUNNING", "runtime": "9:22:15", "tenant": "AutoDrive Systems", "priority": "Critical", "pausable": false, "cpuLoad": 92, "gpuLoad": 97 }
+      ],
+      "floorMap": {
+        "gridRows": 10,
+        "gridCols": 12,
+        "aisleColumns": [3, 7],
+        "aisleRule": "even",
+        "tempRange": { "min": 67, "max": 78 },
+        "loadRange": { "min": 50, "max": 98 },
+        "powerRange": { "min": 4.0, "max": 9.5 },
+        "zones": [
+          { "name": "Zone A", "startCol": 0, "endCol": 2 },
+          { "name": "Zone B", "startCol": 4, "endCol": 6 },
+          { "name": "Zone C", "startCol": 8, "endCol": 11 }
+        ],
+        "sensors": [
+          { "id": "TS-1", "gridX": 1.5, "gridY": 2, "zone": "A", "temperature": 71.3, "humidity": 53.8, "type": "ambient" },
+          { "id": "TS-2", "gridX": 1.5, "gridY": 5, "zone": "A", "temperature": 72.6, "humidity": 55.1, "type": "ambient" },
+          { "id": "TS-3", "gridX": 1.5, "gridY": 8, "zone": "A", "temperature": 70.8, "humidity": 52.4, "type": "ambient" },
+          { "id": "TS-4", "gridX": 5.5, "gridY": 2, "zone": "B", "temperature": 73.4, "humidity": 54.7, "type": "ambient" },
+          { "id": "TS-5", "gridX": 5.5, "gridY": 5, "zone": "B", "temperature": 74.1, "humidity": 56.2, "type": "ambient" },
+          { "id": "TS-6", "gridX": 5.5, "gridY": 8, "zone": "B", "temperature": 72.9, "humidity": 53.5, "type": "ambient" },
+          { "id": "TS-7", "gridX": 9.5, "gridY": 2, "zone": "C", "temperature": 71.7, "humidity": 51.9, "type": "ambient" },
+          { "id": "TS-8", "gridX": 9.5, "gridY": 5, "zone": "C", "temperature": 73.8, "humidity": 54.3, "type": "ambient" },
+          { "id": "TS-9", "gridX": 9.5, "gridY": 8, "zone": "C", "temperature": 75.2, "humidity": 57.1, "type": "ambient" },
+          { "id": "TS-10", "gridX": 3.5, "gridY": 4, "zone": "A", "temperature": 69.5, "humidity": 50.8, "type": "ambient" }
+        ],
+        "cracUnits": [
+          { "id": "CRAC-1", "gridX": -1, "gridY": -1, "supplyTemp": 58.3, "returnTemp": 76.9, "airflow": 10200, "power": 62 },
+          { "id": "CRAC-2", "gridX": 4, "gridY": -1, "supplyTemp": 57.8, "returnTemp": 75.4, "airflow": 9800, "power": 59 },
+          { "id": "CRAC-3", "gridX": 8, "gridY": -1, "supplyTemp": 59.1, "returnTemp": 77.6, "airflow": 10500, "power": 64 },
+          { "id": "CRAC-4", "gridX": 12, "gridY": -1, "supplyTemp": 58.6, "returnTemp": 76.2, "airflow": 10100, "power": 61 },
+          { "id": "CRAC-5", "gridX": -1, "gridY": 10.5, "supplyTemp": 57.5, "returnTemp": 75.8, "airflow": 9900, "power": 60 },
+          { "id": "CRAC-6", "gridX": 6, "gridY": 10.5, "supplyTemp": 58.9, "returnTemp": 77.1, "airflow": 10300, "power": 63 },
+          { "id": "CRAC-7", "gridX": 12, "gridY": 10.5, "supplyTemp": 57.2, "returnTemp": 74.9, "airflow": 9700, "power": 58 }
+        ],
+        "chillers": [
+          { "id": "CHILLER-1", "gridX": -2, "gridY": 2, "supplyTemp": 44.2, "returnTemp": 58.1, "capacity": 750, "load": 78, "power": 485 },
+          { "id": "CHILLER-2", "gridX": -2, "gridY": 5, "supplyTemp": 43.8, "returnTemp": 57.4, "capacity": 750, "load": 74, "power": 462 },
+          { "id": "CHILLER-3", "gridX": -2, "gridY": 8, "supplyTemp": 44.6, "returnTemp": 58.9, "capacity": 500, "load": 81, "power": 398 }
+        ]
+      },
+      "environmental": {
+        "avgTemp": 73.8,
+        "humidity": 55,
+        "airflow": 1050
+      }
+    }
+  ]
+}

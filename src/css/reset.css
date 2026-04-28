@@ -8,7 +8,6 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  /* Prevent iOS bounce/scroll in kiosk use */
   overscroll-behavior: none;
   -webkit-overflow-scrolling: touch;
 }
@@ -19,9 +18,12 @@ button {
   cursor: pointer;
   font: inherit;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
-img, video {
+img {
   display: block;
   max-width: 100%;
 }
+
+ul { list-style: none; }

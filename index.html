@@ -11,71 +11,161 @@
 </head>
 <body>
 
-  <!-- Splash / Attract Screen -->
-  <section id="screen-splash" class="screen active" data-screen="splash">
+  <!-- ── Splash ────────────────────────────────────────────── -->
+  <section id="screen-splash" class="screen active">
+    <div class="splash-bg"></div>
     <div class="splash-content">
-      <div class="logo">PADO</div>
-      <p class="tagline">Tap to explore</p>
+      <img src="assets/images/pado-logo.png" alt="PADO" class="splash-logo" onerror="this.style.display='none'; document.getElementById('splash-wordmark').style.display='block'" />
+      <div id="splash-wordmark" class="splash-wordmark" style="display:none">PADO</div>
+      <p class="splash-sub">Data Center Intelligence Platform</p>
+      <div class="splash-tap-hint">
+        <span class="tap-ring"></span>
+        <span class="tap-label">Tap anywhere to explore</span>
+      </div>
     </div>
   </section>
 
-  <!-- Home / Menu Screen -->
-  <section id="screen-home" class="screen" data-screen="home">
-    <header class="top-bar">
-      <div class="logo-sm">PADO</div>
-    </header>
-    <main class="menu-grid">
-      <!-- Add experience tiles here -->
-      <button class="tile" data-target="demo">
-        <span class="tile-icon">📊</span>
-        <span class="tile-label">See the Demo</span>
-      </button>
-      <button class="tile" data-target="about">
-        <span class="tile-icon">💡</span>
-        <span class="tile-label">How It Works</span>
-      </button>
-      <button class="tile" data-target="contact">
-        <span class="tile-icon">✉️</span>
-        <span class="tile-label">Get in Touch</span>
-      </button>
-    </main>
-  </section>
+  <!-- ── Main 3D Experience ────────────────────────────────── -->
+  <section id="screen-experience" class="screen">
 
-  <!-- Demo Screen -->
-  <section id="screen-demo" class="screen" data-screen="demo">
-    <header class="top-bar">
-      <button class="back-btn" data-target="home">← Back</button>
-      <h1 class="screen-title">Demo</h1>
-    </header>
-    <div class="screen-body">
-      <!-- Demo content goes here -->
-      <p class="placeholder">Demo content</p>
+    <!-- 3D viewer fills the whole screen -->
+    <iframe
+      id="viewer-3d"
+      src="https://sandbox.pado.co/viewer/"
+      title="PADO 3D Data Center"
+      allowfullscreen
+    ></iframe>
+
+    <!-- HUD layer (sits above iframe, pointer-events managed per element) -->
+    <div id="hud">
+
+      <!-- Top bar -->
+      <div id="hud-top">
+        <div class="hud-top-left">
+          <img src="assets/images/pado-logo.png" alt="PADO" class="hud-logo" onerror="this.style.display='none';document.getElementById('hud-wordmark').style.display='block'" />
+          <span id="hud-wordmark" class="hud-wordmark" style="display:none">PADO</span>
+          <div id="dc-name" class="dc-name">Alpha DC 1 — Charleston, WV</div>
+        </div>
+        <div class="hud-top-right">
+          <div class="kpi-row">
+            <div class="kpi-chip" id="kpi-pue">
+              <span class="kpi-label">PUE</span>
+              <span class="kpi-value" id="val-pue">—</span>
+            </div>
+            <div class="kpi-chip" id="kpi-temp">
+              <span class="kpi-label">Avg Temp</span>
+              <span class="kpi-value" id="val-temp">—</span>
+            </div>
+            <div class="kpi-chip" id="kpi-gpu">
+              <span class="kpi-label">GPU Util</span>
+              <span class="kpi-value" id="val-gpu">—</span>
+            </div>
+            <div class="kpi-chip" id="kpi-power">
+              <span class="kpi-label">Power</span>
+              <span class="kpi-value" id="val-power">—</span>
+            </div>
+          </div>
+          <button id="btn-recs" class="btn-recs" aria-label="Open recommendations">
+            <span class="btn-recs-icon">✦</span>
+            <span id="btn-recs-label">Recommendations</span>
+            <span id="recs-badge" class="recs-badge">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom bar: time-period value selector -->
+      <div id="hud-bottom">
+        <div class="time-heading">Value delivered over time</div>
+        <div class="time-periods" role="group" aria-label="Time period">
+          <button class="period-btn active" data-period="1month">1M</button>
+          <button class="period-btn" data-period="3months">3M</button>
+          <button class="period-btn" data-period="6months">6M</button>
+          <button class="period-btn" data-period="12months">12M</button>
+        </div>
+        <div class="period-stats">
+          <div class="pstat">
+            <span class="pstat-label">Value Realized</span>
+            <span class="pstat-value green" id="stat-value">—</span>
+          </div>
+          <div class="pstat-divider"></div>
+          <div class="pstat">
+            <span class="pstat-label">Power Growth</span>
+            <span class="pstat-value blue" id="stat-power-change">—</span>
+          </div>
+          <div class="pstat-divider"></div>
+          <div class="pstat">
+            <span class="pstat-label">Recs Accepted</span>
+            <span class="pstat-value amber" id="stat-recs-accepted">—</span>
+          </div>
+          <div class="pstat-divider"></div>
+          <div class="pstat">
+            <span class="pstat-label">Utilization Gain</span>
+            <span class="pstat-value purple" id="stat-util">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Touch hint (fades after first interaction) -->
+      <div id="touch-hint" class="touch-hint">
+        <span>Drag to walk through the data center</span>
+      </div>
+
+    </div><!-- /hud -->
+
+    <!-- ── Recommendations Panel ─────────────────────────── -->
+    <div id="panel-recs" class="side-panel" role="dialog" aria-label="Recommendations">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">AI Recommendations</h2>
+          <p class="panel-sub" id="panel-recs-sub">Active optimizations for your data center</p>
+        </div>
+        <button class="panel-close" id="btn-close-recs" aria-label="Close">✕</button>
+      </div>
+      <div class="panel-body" id="recs-list">
+        <!-- populated by JS -->
+      </div>
     </div>
-  </section>
 
-  <!-- About Screen -->
-  <section id="screen-about" class="screen" data-screen="about">
-    <header class="top-bar">
-      <button class="back-btn" data-target="home">← Back</button>
-      <h1 class="screen-title">How It Works</h1>
-    </header>
-    <div class="screen-body">
-      <p class="placeholder">About content</p>
+    <!-- ── Recommendation Detail Sheet ───────────────────── -->
+    <div id="panel-rec-detail" class="bottom-sheet" role="dialog" aria-label="Recommendation detail">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <span id="detail-status-badge" class="status-badge"></span>
+          <h3 id="detail-title" class="sheet-title"></h3>
+        </div>
+        <button class="panel-close" id="btn-close-detail" aria-label="Close">✕</button>
+      </div>
+      <div class="sheet-body">
+        <p id="detail-desc" class="detail-desc"></p>
+        <div class="detail-grid">
+          <div class="detail-card green">
+            <div class="detail-card-label">Savings Range</div>
+            <div class="detail-card-value" id="detail-savings"></div>
+          </div>
+          <div class="detail-card blue">
+            <div class="detail-card-label">Impact</div>
+            <div class="detail-card-value" id="detail-impact"></div>
+          </div>
+        </div>
+        <div class="detail-section">
+          <h4 class="detail-section-title">Why PADO recommends this</h4>
+          <ul id="detail-reasoning" class="detail-list"></ul>
+        </div>
+        <div class="detail-section">
+          <h4 class="detail-section-title risk">Risks to consider</h4>
+          <ul id="detail-risks" class="detail-list risk-list"></ul>
+        </div>
+      </div>
     </div>
+
+    <!-- Backdrop -->
+    <div id="backdrop" class="backdrop"></div>
+
   </section>
 
-  <!-- Contact Screen -->
-  <section id="screen-contact" class="screen" data-screen="contact">
-    <header class="top-bar">
-      <button class="back-btn" data-target="home">← Back</button>
-      <h1 class="screen-title">Get in Touch</h1>
-    </header>
-    <div class="screen-body">
-      <p class="placeholder">Contact content</p>
-    </div>
-  </section>
-
-  <script src="src/js/router.js"></script>
+  <script src="src/js/data.js"></script>
+  <script src="src/js/experience.js"></script>
   <script src="src/js/main.js"></script>
 </body>
 </html>
